@@ -1,0 +1,40 @@
+
+`timescale 1ns / 1ps
+
+module tb_digital_controller;
+
+reg reset;
+reg enable;
+reg input_a;
+reg input_b;
+
+wire output_y;
+
+integer i;
+
+digital_controller uut (
+    .reset(reset),
+    .enable(enable),
+    .input_a(input_a),
+    .input_b(input_b),
+    .output_y(output_y)
+);
+
+initial begin
+
+    $monitor("Time=%0t Reset=%b Enable=%b A=%b B=%b Y=%b",
+             $time, reset, enable, input_a, input_b, output_y);
+
+    for (i = 0; i < 16; i = i + 1) begin
+
+        {reset, enable, input_a, input_b} = i;
+
+        #10;
+
+    end
+
+    $finish;
+
+end
+
+endmodule
